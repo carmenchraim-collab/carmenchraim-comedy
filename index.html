@@ -71,6 +71,14 @@ dialog.lb button{position:absolute;top:8px;right:8px;font:700 15px var(--body);p
 .btn{display:inline-block;padding:12px 22px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid var(--accent)}
 .btn.primary{background:var(--accent);color:var(--bg)}
 .btn.ghost{color:var(--accent)}
+.holiday{display:grid;grid-template-columns:minmax(150px,220px) 1fr;gap:24px;align-items:center;background:var(--panel);border-radius:16px;padding:24px;position:relative;min-width:0}
+.holiday svg{width:100%;height:auto;display:block}
+.holiday h3{font:400 clamp(26px,4vw,38px)/1.1 var(--display);color:var(--accent);margin:0 0 10px}
+.holiday p{margin:0 0 8px;max-width:46ch}
+.holiday .tape{position:absolute;top:-12px;left:28px;width:96px;height:24px;background:var(--gold);opacity:.75;transform:rotate(-4deg);border-radius:2px}
+#shows .wrap:has(ul.shows li) .holiday{display:none}
+@media (max-width:600px){.holiday{grid-template-columns:1fr;justify-items:start}.holiday svg{max-width:180px}}
+
 .diary{display:flex;flex-wrap:wrap;gap:14px;align-items:center;margin-top:8px;padding:18px 20px;background:var(--panel);border-radius:12px}
 .diary p{margin:0!important;font-weight:500;flex:1 1 240px}
 
@@ -160,19 +168,27 @@ footer .wrap{padding-block:32px;color:var(--muted);font-size:14px;display:flex;j
   <h2>Shows</h2>
   <div style="min-width:0">
     <!-- SHOWS:START (auto-updated weekly from linktr.ee/carmenchraim) -->
-    <ul class="shows">
-      <li class="ticket"><div class="stub"><div class="d">15</div><div class="m">Tue · Dec</div></div>
-        <div class="info"><div><strong>Jokes’ On Us #13</strong><span>Karakas, Berlin · 8:00 pm</span><br><span class="tag">In English</span></div><a class="tix" href="https://fienta.com/jokesareonus13berlin" target="_blank" rel="noopener">Tickets</a></div></li>
-      <li class="ticket"><div class="stub"><div class="d">17</div><div class="m">Thu · Dec</div></div>
-        <div class="info"><div><strong>House of Comedy</strong><span>Soho House Berlin, Berlin Mitte</span><br><span class="tag">In English</span></div><a class="tix" href="https://www.sohohouse.com/houses/soho-house-berlin" target="_blank" rel="noopener">Tickets</a></div></li>
-      <li class="ticket"><div class="stub"><div class="d">18</div><div class="m">Fri · Dec</div></div>
-        <div class="info"><div><strong>Ladies Night Out – Comedy Showcase</strong><span>SaliGari Bar, Berlin · 8:30 pm</span><br><span class="tag">In English</span></div><a class="tix" href="https://www.eventbrite.de/e/ladies-night-out-comedy-showcase-berlin-18-december-tickets-2005513236076" target="_blank" rel="noopener">Tickets</a></div></li>
-      <li class="ticket"><div class="stub"><div class="d">19</div><div class="m">Sat · Dec</div></div>
-        <div class="info"><div><strong>Saturday Night Live Standup</strong><span>Early comedy showcase · The Wall Comedy Club, Berlin Friedrichshain · 6:30 pm</span><br><span class="tag">In English</span></div><a class="tix" href="https://www.eventbrite.com/e/saturday-night-live-standup-early-comedy-showcase-tickets-604722871387" target="_blank" rel="noopener">Tickets</a></div></li>
-      <li class="ticket"><div class="stub"><div class="d">19</div><div class="m">Sat · Dec</div></div>
-        <div class="info"><div><strong>Laugh on Tap: Brew Haha</strong><span>English comedy showcase · BRLO Brwhouse, Berlin · 9:00 pm</span><br><span class="tag">In English</span></div><a class="tix" href="https://www.eventbrite.co.uk/e/laugh-on-tap-brew-haha-english-comedy-showcase-at-brlo-brewery-tickets-1988317559344" target="_blank" rel="noopener">Tickets</a></div></li>
-    </ul>
+    <ul class="shows"></ul>
     <!-- SHOWS:END -->
+    <div class="holiday" id="holiday">
+      <span class="tape" aria-hidden="true"></span>
+      <svg viewBox="0 0 220 240" role="img" aria-label="A microphone wearing a Santa hat, surrounded by stars">
+  <g fill="var(--gold)"><path d="M28 40l5 11 12 2-9 8 2 12-10-6-10 6 2-12-9-8 12-2z"/><path d="M186 30l4 8 9 1-7 6 2 9-8-5-8 5 2-9-7-6 9-1z"/><path d="M190 150l3 6 7 1-5 5 1 7-6-4-6 4 1-7-5-5 7-1z"/><circle cx="40" cy="150" r="4"/><circle cx="170" cy="95" r="3"/></g>
+  <rect x="104" y="150" width="12" height="62" rx="4" fill="var(--fg)"/>
+  <rect x="76" y="208" width="68" height="12" rx="6" fill="var(--fg)"/>
+  <rect x="80" y="96" width="60" height="70" rx="30" fill="var(--fg)" stroke="var(--bg)" stroke-width="4"/>
+  <g stroke="var(--bg)" stroke-width="3" opacity=".5"><line x1="92" y1="120" x2="128" y2="120"/><line x1="90" y1="134" x2="130" y2="134"/><line x1="92" y1="148" x2="128" y2="148"/></g>
+  <path d="M76 104 C 80 60, 120 40, 166 62 L 140 104 Z" fill="var(--accent)" stroke="var(--bg)" stroke-width="4" stroke-linejoin="round"/>
+  <rect x="70" y="96" width="80" height="18" rx="9" fill="#fff" stroke="var(--bg)" stroke-width="3"/>
+  <circle cx="168" cy="64" r="12" fill="#fff" stroke="var(--bg)" stroke-width="3"/>
+</svg>
+      <div>
+        <h3>Happy holidays!</h3>
+        <p>That's a wrap on 2026. Thank you for every laugh, every heckle and every night you spent in a dark room listening to a petite Lebanese woman shout her stories.</p>
+        <p>Carmen is taking a little break over the holidays. New dates are coming soon. See you in 2027!</p>
+      </div>
+    </div>
+    <script>try{if(new Date()>=new Date('2027-01-20'))document.getElementById('holiday').hidden=true}catch(e){}</script>
     <p class="next">All dates and tickets are also on <a href="https://linktr.ee/carmenchraim" target="_blank" rel="noopener">my Linktree</a>, updated every week.</p>
   </div>
 </div></section>

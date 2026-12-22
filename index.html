@@ -75,6 +75,7 @@ dialog.lb button{position:absolute;top:8px;right:8px;font:700 15px var(--body);p
 .holiday svg{width:100%;height:auto;display:block}
 .holiday h3{font:400 clamp(26px,4vw,38px)/1.1 var(--display);color:var(--accent);margin:0 0 10px}
 .holiday p{margin:0 0 8px;max-width:46ch}
+.holiday .btn{margin-top:6px}
 .holiday .tape{position:absolute;top:-12px;left:28px;width:96px;height:24px;background:var(--gold);opacity:.75;transform:rotate(-4deg);border-radius:2px}
 #shows .wrap:has(ul.shows li) .holiday{display:none}
 @media (max-width:600px){.holiday{grid-template-columns:1fr;justify-items:start}.holiday svg{max-width:180px}}
@@ -186,6 +187,8 @@ footer .wrap{padding-block:32px;color:var(--muted);font-size:14px;display:flex;j
         <h3>Happy holidays!</h3>
         <p>That's a wrap on 2026. Thank you for all the laughs and support you've shown me this year.</p>
         <p>I'll be on a little break during the holidays, but I'll see you very soon in 2027 with new dates, new jokes and new projects. Have a wonderful time!</p>
+        <p>If you’d like something to read during the break, my <a href="https://carmenita01.substack.com" target="_blank" rel="noopener">Substack</a> is open all holidays.</p>
+        <a class="btn primary" href="https://carmenita01.substack.com" target="_blank" rel="noopener">Read my Substack</a>
       </div>
     </div>
     <script>try{if(new Date()>=new Date('2027-01-20'))document.getElementById('holiday').hidden=true}catch(e){}</script>
